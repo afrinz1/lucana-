@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { X, Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { formatPrice, getActivePrice, getMainImage, getShippingLabel } from '../utils/productUtils';
+import { formatPrice, getActivePrice, getMainImage, getShippingLabel, imageAt } from '../utils/productUtils';
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -118,8 +118,12 @@ export const CartDrawer: React.FC = () => {
                   {/* Thumbnail */}
                   <div className="w-20 h-20 bg-gray-50 rounded-lg overflow-hidden flex-shrink-0 border border-gray-100">
                     <img
-                      src={itemImage}
+                      src={imageAt(itemImage, 160)}
                       alt={item.product.name}
+                      width={160}
+                      height={160}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       referrerPolicy="no-referrer"
                     />

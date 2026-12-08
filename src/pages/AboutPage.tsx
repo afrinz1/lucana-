@@ -167,8 +167,12 @@ export const AboutPage: React.FC = () => {
                   className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-4 border-white shadow-[0_12px_40px_-15px_rgba(0,0,0,0.15)] z-10"
                 >
                   <img
-                    src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800"
+                    src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=75&w=640"
                     alt="Lucana Pro Angler Rigging"
+                    width={640}
+                    height={640}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center scale-105 hover:scale-110 transition-transform duration-700"
                     referrerPolicy="no-referrer"
                   />

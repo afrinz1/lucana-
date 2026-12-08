@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { SlidersHorizontal, Anchor, ArrowRight } from 'lucide-react';
-import { filterProducts, getProductsByCategory, categories } from '../utils/productUtils';
+import { filterProducts, getProductsByCategory, categories, imageAt, imageSrcSet } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
@@ -80,8 +80,15 @@ export const CategoryPage: React.FC = () => {
         {/* Banner Cover Image */}
         <div className="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/70 to-transparent z-10" />
         <img
-          src={categoryMeta.image}
+          src={imageAt(categoryMeta.image, 1600)}
+          srcSet={imageSrcSet(categoryMeta.image, [768, 1200, 1600])}
+          sizes="100vw"
+          width={1600}
+          height={900}
           alt={categoryMeta.name}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-center scale-102"
           referrerPolicy="no-referrer"
         />

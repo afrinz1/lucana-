@@ -14,6 +14,8 @@ import {
   getSimulatedRating,
   getBrandSlugForProduct,
   hasDiscount,
+  imageAt,
+  imageSrcSet,
   isOutOfStock,
   formatPrice,
   categories,
@@ -170,8 +172,15 @@ export const ProductDetailPage: React.FC = () => {
             {/* Main view container */}
             <div className="aspect-square w-full rounded-2xl overflow-hidden bg-gray-50 border border-gray-100 relative">
               <img
-                src={activeImage}
+                src={imageAt(activeImage, 900)}
+                srcSet={imageSrcSet(activeImage, [600, 900, 1200])}
+                sizes="(max-width: 1024px) 100vw, 560px"
+                width={900}
+                height={900}
                 alt={product.name}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover object-center cursor-zoom-in"
                 referrerPolicy="no-referrer"
                 onClick={() => {
@@ -250,8 +259,9 @@ export const ProductDetailPage: React.FC = () => {
                   <X className="w-5 h-5" />
                 </button>
                 <img
-                  src={activeImage}
+                  src={imageAt(activeImage, 1600)}
                   alt={`${product.name} enlarged`}
+                  decoding="async"
                   className="max-w-[90vw] max-h-[85vh] object-contain rounded-xl shadow-2xl transition-transform duration-200"
                   style={{ transform: `scale(${imageZoom})` }}
                   referrerPolicy="no-referrer"
@@ -271,9 +281,12 @@ export const ProductDetailPage: React.FC = () => {
                   }`}
                 >
                   <img
-                    src={img}
+                    src={imageAt(img, 160)}
                     alt={`${product.name} — product image ${i + 1}`}
+                    width={160}
+                    height={160}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                     referrerPolicy="no-referrer"
                   />

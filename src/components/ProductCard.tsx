@@ -12,6 +12,8 @@ import {
   getSavings,
   getSimulatedRating,
   hasDiscount,
+  imageAt,
+  imageSrcSet,
   isOutOfStock,
 } from '../utils/productUtils';
 
@@ -41,9 +43,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
         <div className="relative w-full sm:w-64 h-48 bg-gray-50 flex-shrink-0">
           <Link to={`/product/${product.slug}`} className="block w-full h-full">
             <img
-              src={mainImage}
+              src={imageAt(mainImage, 640)}
+              srcSet={imageSrcSet(mainImage, [400, 640])}
+              sizes="(max-width: 640px) 100vw, 256px"
+              width={640}
+              height={480}
               alt={`${product.name} — ${product.brand || 'Lucana'} fishing tackle`}
               loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               referrerPolicy="no-referrer"
             />
@@ -141,9 +148,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
       <div className="relative aspect-square w-full bg-gray-50 overflow-hidden flex items-center justify-center">
         <Link to={`/product/${product.slug}`} className="block w-full h-full">
           <img
-            src={mainImage}
+            src={imageAt(mainImage, 600)}
+            srcSet={imageSrcSet(mainImage, [300, 600])}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
+            width={600}
+            height={600}
             alt={`${product.name} — ${product.brand || 'Lucana'} fishing tackle`}
             loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             referrerPolicy="no-referrer"
           />

@@ -72,6 +72,66 @@ export function getMainImage(product: Pick<Product, 'images'>): string {
   return (product.images && product.images.length > 0 && product.images[0]) || DEFAULT_PRODUCT_IMAGE;
 }
 
+/** Marker that separates the storage path from the delivery path in a Cloudinary URL. */
+const CLOUDINARY_UPLOAD_MARKER = '/image/upload/';
+
+/** True when a URL belongs to an image CDN we can transform on the fly. */
+function isOptimizableImage(url: string): boolean {
+  return (
+    !!url &&
+    (url.includes('images.unsplash.com') ||
+      (url.includes('res.cloudinary.com') && url.includes(CLOUDINARY_UPLOAD_MARKER)))
+  );
+}
+
+/**
+ * Resize + recompress a supported CDN image URL to the requested width:
+ * - Unsplash: rewrites the `w=` query param (its `auto=format` already serves WebP/AVIF).
+ * - Cloudinary: injects `f_auto,q_auto,w_<width>,c_limit` so the CDN delivers the
+ *   smallest modern format and never upscales past the source.
+ * Any existing Cloudinary transformation (e.g. `a_180`) is preserved because our
+ * parameters are added as a separate chained transformation.
+ * Other URLs are returned untouched, so this is always safe to call.
+ */
+export function imageAt(url: string, width: number): string {
+  if (!url) return url;
+
+  if (url.includes('images.unsplash.com')) {
+    return url
+      .replace(/([?&])w=\d+/, `$1w=${width}`)
+      .replace(/([?&])q=\d+/, '$1q=75');
+  }
+
+  if (url.includes('res.cloudinary.com') && url.includes(CLOUDINARY_UPLOAD_MARKER)) {
+    const markerEnd = url.indexOf(CLOUDINARY_UPLOAD_MARKER) + CLOUDINARY_UPLOAD_MARKER.length;
+    const head = url.slice(0, markerEnd);
+    const segments = url.slice(markerEnd).split('/');
+    const insertion = `f_auto,q_auto,w_${width},c_limit`;
+
+    // A URL looks like `.../upload/[transform/]v<version>/<public_id>`. Merge our
+    // params into the existing transformation chunk (keeping settings like `a_180`)
+    // instead of chaining a new one, so `f_auto` still governs delivery format.
+    const startsWithVersion = /^v\d+/.test(segments[0]);
+    const merged = startsWithVersion
+      ? [insertion, ...segments]
+      : [`${segments[0]},${insertion}`, ...segments.slice(1)];
+
+    return head + merged.join('/');
+  }
+
+  return url;
+}
+
+/**
+ * Build a responsive `srcset` for a supported CDN image across the given widths,
+ * e.g. imageSrcSet(url, [300, 600]) -> "url(w=300) 300w, url(w=600) 600w".
+ * Returns an empty string for unsupported URLs (srcset is ignored then).
+ */
+export function imageSrcSet(url: string, widths: number[]): string {
+  if (!isOptimizableImage(url)) return '';
+  return widths.map(width => `${imageAt(url, width)} ${width}w`).join(', ');
+}
+
 /** Deterministic simulated rating derived from the product id. */
 export function getSimulatedRating(product: Pick<Product, 'id'>): string {
   return (4.5 + (product.id % 6) * 0.1).toFixed(1);

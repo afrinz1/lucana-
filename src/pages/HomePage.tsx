@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { getFeaturedProducts, getCategoryCoverImage, categories } from '../utils/productUtils';
+import { getFeaturedProducts, getCategoryCoverImage, categories, imageAt, imageSrcSet } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
 import { SEO } from '../components/SEO';
 import heroVideo from "../assets/hero/hero.webm";
@@ -56,7 +56,7 @@ export const HomePage: React.FC = () => {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             className="w-full h-full object-cover object-center scale-105"
           >
             <source src={heroVideo} type="video/webm" />
@@ -189,9 +189,14 @@ export const HomePage: React.FC = () => {
               {/* Backing Cover with deep gradient for clean contrast */}
               <div className="absolute inset-0 bg-gradient-to-t from-gray-950/95 via-gray-950/40 to-transparent z-10" />
               <img
-                src={getCategoryCoverImage(cat)}
+                src={imageAt(getCategoryCoverImage(cat), 800)}
+                srcSet={imageSrcSet(getCategoryCoverImage(cat), [400, 800])}
+                sizes="(max-width: 640px) 50vw, 400px"
+                width={800}
+                height={800}
                 alt={`${cat.name} — Lucana fishing tackle collection`}
                 loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"
               />

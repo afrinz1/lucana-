@@ -6,7 +6,7 @@ import { OrderDetails } from '../types';
 import { SEO } from '../components/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
-import { formatPrice, getActivePrice, getMainImage, getShippingCost } from '../utils/productUtils';
+import { formatPrice, getActivePrice, getMainImage, getShippingCost, imageAt } from '../utils/productUtils';
 import { generateOrderMessage, getWhatsAppUrl } from '../utils/whatsapp';
 
 export const CheckoutPage: React.FC = () => {
@@ -404,7 +404,7 @@ export const CheckoutPage: React.FC = () => {
                   <div key={`${item.product.id}-${item.selectedColor ?? ''}`} className="py-3 flex items-center justify-between gap-4">
                     <div className="flex items-center space-x-3">
                       <div className="w-12 h-12 bg-gray-50 border border-gray-100 rounded-md overflow-hidden shrink-0">
-                        <img src={itemImage} alt={item.product.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                        <img src={imageAt(itemImage, 96)} alt={item.product.name} width={96} height={96} loading="lazy" decoding="async" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
                       </div>
                       <div>
                         <p className="text-xs font-bold text-gray-900 line-clamp-1">{item.product.name}</p>
