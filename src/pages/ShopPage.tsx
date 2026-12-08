@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Grid, List, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { products, categories, filterProducts, sortProducts, getPriceBounds } from '../utils/productUtils';
+import { products, categories, filterProducts, sortProducts, getPriceBounds, isCategoryComingSoon, isProductComingSoon } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
@@ -18,18 +18,22 @@ export const ShopPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
+  // Sections without live inventory yet (coming soon) have no purchasable
+  // products, so their placeholder entries are excluded from the shop listing.
+  const shopProducts = useMemo(() => products.filter(p => !isProductComingSoon(p)), []);
+
   // Price Range Bounds State
-  const bounds = useMemo(() => getPriceBounds(products), []);
+  const bounds = useMemo(() => getPriceBounds(shopProducts), [shopProducts]);
   const [priceRange, setPriceRange] = useState<[number, number]>(bounds);
 
   // Category product counts (computed once for the sidebar)
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    for (const p of products) {
+    for (const p of shopProducts) {
       if (p.category) counts[p.category] = (counts[p.category] || 0) + 1;
     }
     return counts;
-  }, []);
+  }, [shopProducts]);
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -78,14 +82,14 @@ export const ShopPage: React.FC = () => {
 
   // Apply filters and sort to the master product list
   const filteredProducts = useMemo(() => {
-    const filtered = filterProducts(products, {
+    const filtered = filterProducts(shopProducts, {
       category: selectedCategory,
       brand: selectedBrand,
       priceRange: priceRange,
       search: searchQuery,
     });
     return sortProducts(filtered, sortBy);
-  }, [selectedCategory, selectedBrand, priceRange, searchQuery, sortBy]);
+  }, [shopProducts, selectedCategory, selectedBrand, priceRange, searchQuery, sortBy]);
 
   // Paginated chunk calculation
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / itemsPerPage));
@@ -191,9 +195,23 @@ export const ShopPage: React.FC = () => {
                   }`}
                 >
                   <span>All Categories</span>
-                  <span className="font-mono text-[10px] text-gray-400">{products.length}</span>
+                  <span className="font-mono text-[10px] text-gray-400">{shopProducts.length}</span>
                 </Link>
                 {categories.map(cat => {
+                  if (isCategoryComingSoon(cat.id)) {
+                    // Not stocked yet — render a muted, non-selectable entry.
+                    return (
+                      <div
+                        key={cat.id}
+                        aria-disabled="true"
+                        title="Coming soon"
+                        className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-gray-300 cursor-not-allowed select-none"
+                      >
+                        <span>{cat.name}</span>
+                        <span className="font-mono text-[9px] uppercase tracking-wider text-gray-300">Soon</span>
+                      </div>
+                    );
+                  }
                   const count = categoryCounts[cat.id] || 0;
                   const active = selectedCategory === cat.id;
                   return (
@@ -364,7 +382,17 @@ export const ShopPage: React.FC = () => {
                         >
                           All Tackle
                         </button>
-                        {categories.map(cat => (
+                        {categories.map(cat =>
+                          isCategoryComingSoon(cat.id) ? (
+                            <div
+                              key={cat.id}
+                              aria-disabled="true"
+                              title="Coming soon"
+                              className="px-3 py-2 rounded-lg text-[10px] font-bold border border-gray-100 text-gray-300 text-center cursor-not-allowed select-none"
+                            >
+                              {cat.name.split(' ').pop()} · Soon
+                            </div>
+                          ) : (
                           <button
                             key={cat.id}
                             onClick={() => { handleCategorySelect(cat.id); setShowMobileFilters(false); }}
@@ -374,7 +402,8 @@ export const ShopPage: React.FC = () => {
                           >
                             {cat.name.split(' ').pop()}
                           </button>
-                        ))}
+                          )
+                        )}
                       </div>
                     </div>
 
@@ -434,7 +463,7 @@ export const ShopPage: React.FC = () => {
                 }`}
               >
                 {paginatedProducts.map(product => (
-                  <ProductCard key={product.id} product={product} viewMode={viewMode} />
+                  <ProductCard key={product.slug} product={product} viewMode={viewMode} />
                 ))}
               </div>
             )}

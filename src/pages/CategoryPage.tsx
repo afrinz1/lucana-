@@ -1,11 +1,12 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { SlidersHorizontal, Anchor, ArrowRight } from 'lucide-react';
-import { filterProducts, getProductsByCategory, categories, imageAt, imageSrcSet, isCategoryComingSoon } from '../utils/productUtils';
+import { filterProducts, getProductsByCategory, categories, isCategoryComingSoon } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
 import { SITE_URL } from '../utils/siteConfig';
+import heroVideo from '../assets/hero/hero.webm';
 
 export const CategoryPage: React.FC = () => {
   const { categorySlug } = useParams<{ categorySlug: string }>();
@@ -70,36 +71,30 @@ export const CategoryPage: React.FC = () => {
   };
 
   return (
-    <div id="category-page" className="bg-[#FAF9F9] min-h-screen pt-[73px] pb-20">
+    <div id="category-page" className="bg-[#FAF9F9] min-h-screen pb-20">
       <SEO 
         title={`${categoryMeta.name} | High-Performance Fishing Tackle`}
         description={categoryMeta.description || `Browse our selection of premium ${categoryMeta.name} and tournament rigging equipment.`}
         ogImage={categoryMeta.image}
+        robots={comingSoon ? 'noindex, nofollow' : 'index, follow'}
         structuredData={[itemListSchema]}
       />
       
       {/* 1. Immersive Category Header Banner */}
       <section id="category-header-banner" className="relative h-80 md:h-96 bg-gray-950 overflow-hidden flex items-center">
         {/* Banner Cover Image */}
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/70 to-transparent z-10" />
-        {comingSoon ? (
-          // No cover art yet — render a plain skeleton block.
-          <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900" />
-        ) : (
-          <img
-            src={imageAt(categoryMeta.image, 1600)}
-            srcSet={imageSrcSet(categoryMeta.image, [768, 1200, 1600])}
-            sizes="100vw"
-            width={1600}
-            height={900}
-            alt={categoryMeta.name}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-center scale-102"
-            referrerPolicy="no-referrer"
-          />
-        )}
+        <div className="absolute inset-0 bg-gradient-to-r from-gray-950/75 via-gray-950/35 to-transparent z-10" />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        >
+          <source src={heroVideo} type="video/webm" />
+          Your browser does not support the video tag.
+        </video>
 
         {/* Header content container */}
         <div className="absolute inset-0 z-20 flex items-center">
@@ -235,7 +230,7 @@ export const CategoryPage: React.FC = () => {
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {filteredProducts.map(product => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product.slug} product={product} />
             ))}
           </div>
         )}

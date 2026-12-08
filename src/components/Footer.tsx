@@ -120,9 +120,14 @@ export const Footer: React.FC = () => {
             &copy; {new Date().getFullYear()} Lucana Fishing Gear Ltd. All rights reserved.
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/sitemap.xml" className="hover:text-gray-300 transition-colors">
+            <a
+              href="/sitemap.xml"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-gray-300 transition-colors"
+            >
               Sitemap
-            </Link>
+            </a>
             <span className="text-gray-600 uppercase font-mono tracking-widest">
               TOKYO &bull; SEATTLE &bull; SYDNEY
             </span>

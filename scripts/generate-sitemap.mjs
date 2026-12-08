@@ -53,11 +53,13 @@ const urls = [
   { loc: `${BASE_URL}/`, priority: '1.0', changefreq: 'weekly' },
   { loc: `${BASE_URL}/shop`, priority: '0.9', changefreq: 'weekly' },
   { loc: `${BASE_URL}/about`, priority: '0.6', changefreq: 'monthly' },
-  ...CATEGORY_FILES.map(slug => ({
-    loc: `${BASE_URL}/category/${slug}`,
-    priority: '0.8',
-    changefreq: 'weekly',
-  })),
+  ...CATEGORY_FILES
+    .filter(slug => !comingSoonCategories.has(slug.toLowerCase()))
+    .map(slug => ({
+      loc: `${BASE_URL}/category/${slug}`,
+      priority: '0.8',
+      changefreq: 'weekly',
+    })),
   ...brands.map(b => ({
     loc: `${BASE_URL}/brand/${b.id}`,
     priority: '0.6',

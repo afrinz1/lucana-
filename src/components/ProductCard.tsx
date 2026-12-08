@@ -43,7 +43,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
   if (viewMode === 'list') {
     return (
       <div
-        id={`product-card-list-${product.id}`}
+        id={`product-card-list-${product.slug}`}
         className="flex flex-col sm:flex-row bg-white rounded-none border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all duration-300 overflow-hidden"
       >
         {/* Product Image */}
@@ -128,7 +128,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
                 <ArrowRight className="w-3 h-3" />
               </Link>
               <button
-                id={`add-btn-list-${product.id}`}
+                id={`add-btn-list-${product.slug}`}
                 disabled={outOfStock}
                 onClick={() => addToCart(product)}
                 className={`p-2 bg-gray-900 text-white rounded-none hover:bg-[#C62828] transition-colors duration-200 ${
@@ -148,7 +148,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
   // Grid view (Default)
   return (
     <div
-      id={`product-card-grid-${product.id}`}
+      id={`product-card-grid-${product.slug}`}
       className="group flex flex-col h-full bg-white rounded-none border border-gray-100 hover:border-gray-200 hover:shadow-lg transition-all duration-300 overflow-hidden"
     >
       {/* Product Image Wrapper */}
@@ -190,7 +190,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
         {/* Quick Add To Cart Button on Hover */}
         <div className="absolute bottom-3 left-3 right-3 translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 hidden sm:block">
           <button
-            id={`add-btn-grid-hover-${product.id}`}
+            id={`add-btn-grid-hover-${product.slug}`}
             disabled={outOfStock}
             onClick={() => addToCart(product)}
             className={`w-full py-2.5 bg-gray-900 hover:bg-[#C62828] text-white text-xs font-bold rounded-none shadow-md transition-colors duration-200 flex items-center justify-center space-x-2 ${
@@ -245,7 +245,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
 
           {/* Mobile direct add-to-cart button */}
           <button
-            id={`add-btn-grid-mobile-${product.id}`}
+            id={`add-btn-grid-mobile-${product.slug}`}
             disabled={outOfStock}
             onClick={() => addToCart(product)}
             className={`p-2 bg-gray-100 hover:bg-[#C62828] hover:text-white rounded-none text-gray-700 transition-all duration-200 sm:hidden ${
