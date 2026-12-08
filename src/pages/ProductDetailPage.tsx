@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Star, ShoppingBag, Heart, ZoomIn, ZoomOut, RotateCcw, X } from 'lucide-react';
+import { Star, ShoppingBag, Heart, ZoomIn, ZoomOut, RotateCcw, X, Minus, Plus } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { Specification } from '../types';
 import {
@@ -316,7 +316,7 @@ export const ProductDetailPage: React.FC = () => {
                 </span>
               </div>
               
-              <h1 className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-gray-900 leading-tight">
+              <h1 className="font-sans font-bold text-2xl sm:text-3xl lg:text-4xl text-gray-900 leading-tight">
                 {product.name}
               </h1>
 
@@ -332,17 +332,17 @@ export const ProductDetailPage: React.FC = () => {
                     />
                   ))}
                 </div>
-                <span className="text-xs font-bold text-gray-800">{rating} Out Of 5.0</span>
-                <span className="text-xs text-gray-400">({reviewsCount} tournament reports)</span>
+                <span className="text-xs font-semibold text-gray-800">{rating} / 5</span>
+                <span className="text-xs text-gray-400">({reviewsCount} reviews)</span>
               </div>
             </div>
 
             {/* Price section */}
-            <div className="py-4 px-5 bg-gray-50/70 rounded-2xl flex items-baseline justify-between gap-4">
+            <div className="flex items-baseline justify-between gap-4">
               <div className="space-y-0.5">
-                <span className="text-xs text-gray-400 font-bold uppercase">Tackle Price</span>
+                <span className="text-xs text-gray-400 font-medium uppercase tracking-wider">Price</span>
                 <div className="flex items-baseline space-x-2.5">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-gray-950">
+                  <span className="text-2xl sm:text-3xl font-bold text-gray-900">
                     {formatPrice(activePrice)}
                   </span>
                   {discounted && (
@@ -353,20 +353,22 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Stock Status Box */}
+              {/* Stock Status */}
               <div className="text-right">
-                <span className="text-xs text-gray-400 font-bold uppercase block mb-1">In Stock Status</span>
                 {outOfStock ? (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-600">
-                    Sold Out
+                  <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-red-600">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                    <span>Sold Out</span>
                   </span>
                 ) : typeof availableStock === 'number' && availableStock <= 5 ? (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600 animate-pulse">
-                    Critical Stock ({availableStock} left)
+                  <span className="inline-flex items-center space-x-1.5 text-xs font-semibold text-amber-600 animate-pulse">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    <span>Critical Stock ({availableStock} left)</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-green-50 text-green-600">
-                    Active (Ready to ship)
+                  <span className="inline-flex items-center space-x-1.5 text-xs font-medium text-green-600">
+                    <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+                    <span>In stock</span>
                   </span>
                 )}
               </div>
@@ -398,8 +400,12 @@ export const ProductDetailPage: React.FC = () => {
                     >
                       <span
                         aria-hidden="true"
-                        className="h-5 w-5 rounded-full border border-black/10"
-                        style={{ background: `linear-gradient(135deg, #111 50%, ${variant.swatch} 50%)` }}
+                        className={`h-5 w-5 rounded-full border transition-all ${
+                          activeColorVariant?.name === variant.name
+                            ? 'border-gray-900 ring-2 ring-gray-900 ring-offset-2'
+                            : 'border-black/10'
+                        }`}
+                        style={{ background: variant.swatch }}
                       />
                       {variant.name}
                     </button>
@@ -446,10 +452,11 @@ export const ProductDetailPage: React.FC = () => {
                     <button
                       onClick={() => setQuantity(prev => Math.max(1, prev - 1))}
                       className="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors"
+                      aria-label="Decrease quantity"
                     >
-                      -
+                      <Minus className="w-4 h-4" />
                     </button>
-                    <span className="w-12 text-center text-sm font-bold text-gray-800">{quantity}</span>
+                    <span className="w-12 text-center text-sm font-semibold text-gray-800">{quantity}</span>
                     <button
                       onClick={() => setQuantity(prev =>
                         typeof availableStock === 'number'
@@ -457,8 +464,9 @@ export const ProductDetailPage: React.FC = () => {
                           : prev + 1
                       )}
                       className="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-gray-900 transition-colors"
+                      aria-label="Increase quantity"
                     >
-                      +
+                      <Plus className="w-4 h-4" />
                     </button>
                   </div>
                 )}
@@ -468,12 +476,12 @@ export const ProductDetailPage: React.FC = () => {
                   id="pdp-add-to-cart-btn"
                   disabled={outOfStock}
                   onClick={handleAddToCart}
-                  className={`flex-1 py-4 bg-gray-950 hover:bg-[#C62828] text-white text-xs font-bold rounded-xl shadow-lg transition-all duration-200 flex items-center justify-center space-x-2.5 ${
+                  className={`flex-1 py-4 bg-ink hover:bg-brand text-white text-xs font-bold rounded-xl shadow-lg transition-all duration-200 flex items-center justify-center space-x-2.5 ${
                     outOfStock ? 'bg-gray-200 cursor-not-allowed hover:bg-gray-200 text-gray-400' : ''
                   }`}
                 >
                   <ShoppingBag className="w-4 h-4" />
-                  <span>{outOfStock ? 'TACKLE OUT OF STOCK' : 'ADD TO FISHING BAG'}</span>
+                  <span>{outOfStock ? 'OUT OF STOCK' : 'ADD TO CART'}</span>
                 </button>
               </div>
 

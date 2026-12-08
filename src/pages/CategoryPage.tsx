@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { SlidersHorizontal, Anchor, ArrowRight } from 'lucide-react';
-import { filterProducts, getProductsByCategory, categories, isCategoryComingSoon } from '../utils/productUtils';
+import { filterProducts, getProductsByCategory, categories, isCategoryComingSoon, imageAt, imageSrcSet } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
 import { SITE_URL } from '../utils/siteConfig';
-import heroVideo from '../assets/hero/hero.webm';
 
 export const CategoryPage: React.FC = () => {
   const { categorySlug } = useParams<{ categorySlug: string }>();
@@ -83,18 +82,20 @@ export const CategoryPage: React.FC = () => {
       {/* 1. Immersive Category Header Banner */}
       <section id="category-header-banner" className="relative h-80 md:h-96 bg-gray-950 overflow-hidden flex items-center">
         {/* Banner Cover Image */}
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-950/75 via-gray-950/35 to-transparent z-10" />
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+        <div className="absolute inset-0 bg-gradient-to-r from-gray-950/80 via-gray-950/40 to-transparent z-10" />
+        <img
+          src={imageAt(categoryMeta.image, 1200)}
+          srcSet={imageSrcSet(categoryMeta.image, [600, 1200])}
+          sizes="100vw"
+          width={1200}
+          height={800}
+          alt={`${categoryMeta.name} collection`}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-center"
-        >
-          <source src={heroVideo} type="video/webm" />
-          Your browser does not support the video tag.
-        </video>
+          referrerPolicy="no-referrer"
+        />
 
         {/* Header content container */}
         <div className="absolute inset-0 z-20 flex items-center">
@@ -111,7 +112,7 @@ export const CategoryPage: React.FC = () => {
                 ]}
               />
 
-              <h1 className="font-sans font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight uppercase">
+              <h1 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight uppercase">
                 {categoryMeta.name}
               </h1>
               
@@ -194,7 +195,7 @@ export const CategoryPage: React.FC = () => {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="bg-white rounded-none border border-gray-100 overflow-hidden"
+                className="bg-white rounded-xl shadow-sm overflow-hidden"
                 aria-hidden="true"
               >
                 <div className="relative aspect-square bg-gray-50">

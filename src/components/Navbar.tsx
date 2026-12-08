@@ -75,9 +75,11 @@ export const Navbar: React.FC = () => {
       <header
         id="main-nav-header"
         className={`fixed top-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-6xl -translate-x-1/2 rounded-2xl md:rounded-full backdrop-blur-xl transition-all duration-300 ${
-          isScrolled
-            ? 'bg-transparent py-3.5 border border-transparent shadow-none'
-            : 'bg-transparent py-5 border border-transparent shadow-none'
+          isOverHomeHero && !isScrolled
+            ? 'bg-transparent py-5 border border-transparent shadow-none'
+            : isScrolled
+            ? 'bg-white/80 py-3.5 border border-gray-100/70 shadow-sm'
+            : 'bg-white/70 py-4 border border-gray-100/60 shadow-sm'
         }`}
       >
       <div className="mx-auto px-3 sm:px-5 lg:px-6">
@@ -251,7 +253,7 @@ export const Navbar: React.FC = () => {
           {/* Right Column: Search bar and Shopping Cart button */}
           <div className="flex items-center justify-end space-x-2 sm:space-x-3">
             {/* Desktop Search Capsule */}
-            <div className="flex-1 max-w-[180px] lg:max-w-xs hidden md:block">
+            <div className="flex-1 max-w-[200px] lg:max-w-sm hidden md:block">
               <form onSubmit={handleSearchSubmit} className="relative">
                 <motion.div
                   animate={{
@@ -328,7 +330,7 @@ export const Navbar: React.FC = () => {
               className={`relative p-2 rounded-full transition-all duration-200 cursor-pointer animate-none ${
                 isOverHomeHero
                   ? 'text-white hover:text-white hover:bg-white/15'
-                  : 'text-gray-900 hover:text-[#C62828] hover:bg-gray-50'
+                  : 'text-gray-900 hover:bg-gray-50'
               }`}
               aria-label="Open Cart"
             >

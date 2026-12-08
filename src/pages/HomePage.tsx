@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Layers, Shield, Target, Award } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { getFeaturedProducts, getCategoryCoverImage, categories, imageAt, imageSrcSet, isCategoryComingSoon } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
@@ -265,9 +265,9 @@ export const HomePage: React.FC = () => {
                 <p className="text-[10px] font-extrabold text-gray-400 tracking-[0.25em] uppercase">
                   ENGINEERING ETHOS
                 </p>
-                <h2 className="font-sans font-black text-3xl sm:text-4xl text-gray-950 leading-[1.1] uppercase tracking-tight">
+                <h2 className="font-sans font-extrabold text-3xl sm:text-4xl text-gray-950 leading-[1.1] uppercase tracking-tight">
                   Why Choose <br />
-                  Lucana Tackle <span className="text-[#C62828]">✳</span>
+                  Lucana Tackle
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed font-normal max-w-sm">
                   We do not build disposable gear. Our manufacturing centers combine aerospace carbon blanks, fully sealed IPX7 waterproof bearing vaults, and progressive carbon-disc drag assemblies.
@@ -296,17 +296,13 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="p-8 sm:p-12 flex flex-col justify-between space-y-8 border-b sm:border-r border-gray-300 group"
               >
-                {/* Overlapping Circles Icon */}
+                {/* Layered carbon icon */}
                 <div className="h-16 flex items-center">
-                  <svg viewBox="0 0 100 100" className="w-14 h-14 text-gray-400 group-hover:text-[#C62828] transition-colors duration-500 stroke-[1] stroke-current fill-none">
-                    <circle cx="35" cy="50" r="20" />
-                    <circle cx="50" cy="50" r="20" />
-                    <circle cx="65" cy="50" r="20" />
-                  </svg>
+                  <Layers className="w-12 h-12 text-gray-400 group-hover:text-brand transition-colors duration-500 stroke-[1.25]" />
                 </div>
                 <div className="space-y-3">
                   <span className="text-[9px] font-mono font-bold text-gray-400 tracking-wider block">01 / TECHNOLOGY</span>
-                  <h3 className="font-sans font-black text-base text-gray-950 tracking-tight uppercase group-hover:text-[#C62828] transition-colors duration-300">
+                  <h3 className="font-sans font-bold text-base text-gray-950 tracking-tight uppercase group-hover:text-brand transition-colors duration-300">
                     Japanese Carbon Blanks
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 leading-relaxed font-normal">
@@ -323,18 +319,13 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="p-8 sm:p-12 flex flex-col justify-between space-y-8 border-b border-gray-300 group"
               >
-                {/* Staggered Triangles Icon */}
+                {/* Shield / sealing icon */}
                 <div className="h-16 flex items-center">
-                  <svg viewBox="0 0 120 100" className="w-16 h-14 text-gray-400 group-hover:text-[#C62828] transition-colors duration-500 stroke-[1] stroke-current fill-none">
-                    <polygon points="10,80 35,25 60,80" />
-                    <polygon points="25,80 50,25 75,80" />
-                    <polygon points="40,80 65,25 90,80" />
-                    <polygon points="55,80 80,25 105,80" />
-                  </svg>
+                  <Shield className="w-12 h-12 text-gray-400 group-hover:text-brand transition-colors duration-500 stroke-[1.25]" />
                 </div>
                 <div className="space-y-3">
                   <span className="text-[9px] font-mono font-bold text-gray-400 tracking-wider block">02 / PROTECTION</span>
-                  <h3 className="font-sans font-black text-base text-gray-950 tracking-tight uppercase group-hover:text-[#C62828] transition-colors duration-300">
+                  <h3 className="font-sans font-bold text-base text-gray-950 tracking-tight uppercase group-hover:text-brand transition-colors duration-300">
                     IPX6 / IPX7 Sealing
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 leading-relaxed font-normal">
@@ -351,20 +342,13 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.5, delay: 0.3 }}
                 className="p-8 sm:p-12 flex flex-col justify-between space-y-8 border-b sm:border-b-0 sm:border-r border-gray-300 group"
               >
-                {/* Concentric Rings with Axial Line Icon */}
+                {/* Target / precision icon */}
                 <div className="h-16 flex items-center">
-                  <svg viewBox="0 0 100 100" className="w-14 h-14 text-gray-400 group-hover:text-[#C62828] transition-colors duration-500 stroke-[1] stroke-current fill-none">
-                    <circle cx="50" cy="50" r="38" />
-                    <circle cx="50" cy="50" r="30" />
-                    <circle cx="50" cy="50" r="22" />
-                    <circle cx="50" cy="50" r="14" />
-                    <circle cx="50" cy="50" r="6" />
-                    <line x1="50" y1="12" x2="50" y2="88" />
-                  </svg>
+                  <Target className="w-12 h-12 text-gray-400 group-hover:text-brand transition-colors duration-500 stroke-[1.25]" />
                 </div>
                 <div className="space-y-3">
                   <span className="text-[9px] font-mono font-bold text-gray-400 tracking-wider block">03 / PERFORMANCE</span>
-                  <h3 className="font-sans font-black text-base text-gray-950 tracking-tight uppercase group-hover:text-[#C62828] transition-colors duration-300">
+                  <h3 className="font-sans font-bold text-base text-gray-950 tracking-tight uppercase group-hover:text-brand transition-colors duration-300">
                     Tournament Caliber
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 leading-relaxed font-normal">
@@ -381,15 +365,13 @@ export const HomePage: React.FC = () => {
                 transition={{ duration: 0.5, delay: 0.4 }}
                 className="p-8 sm:p-12 flex flex-col justify-between space-y-8 group"
               >
-                {/* Astroid / 4-point Star Icon */}
+                {/* Award / warranty icon */}
                 <div className="h-16 flex items-center">
-                  <svg viewBox="0 0 100 100" className="w-14 h-14 text-gray-400 group-hover:text-[#C62828] transition-colors duration-500 stroke-[1] stroke-current fill-none">
-                    <path d="M50 10 Q50 50 10 50 Q50 50 50 90 Q50 50 90 50 Q50 50 50 10 Z" />
-                  </svg>
+                  <Award className="w-12 h-12 text-gray-400 group-hover:text-brand transition-colors duration-500 stroke-[1.25]" />
                 </div>
                 <div className="space-y-3">
                   <span className="text-[9px] font-mono font-bold text-gray-400 tracking-wider block">04 / GUARANTEE</span>
-                  <h3 className="font-sans font-black text-base text-gray-950 tracking-tight uppercase group-hover:text-[#C62828] transition-colors duration-300">
+                  <h3 className="font-sans font-bold text-base text-gray-950 tracking-tight uppercase group-hover:text-brand transition-colors duration-300">
                     3-Year Warranty
                   </h3>
                   <p className="text-xs sm:text-sm text-gray-500 leading-relaxed font-normal">

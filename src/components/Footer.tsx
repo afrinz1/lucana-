@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
+import { Facebook, Instagram, Twitter, Youtube, ArrowRight } from 'lucide-react';
 import logo from '../assets/images/logo.png';
 import { categories, brands } from '../utils/productUtils';
 import { SOCIAL_LINKS } from '../utils/siteConfig';
@@ -105,9 +105,10 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   to="/shop"
-                  className="text-xs text-[#C62828] hover:text-white font-bold transition-colors duration-150"
+                  className="text-xs text-brand hover:text-white font-semibold transition-colors duration-150 inline-flex items-center space-x-1"
                 >
-                  View All Gear →
+                  <span>View All Gear</span>
+                  <ArrowRight className="w-3 h-3" />
                 </Link>
               </li>
             </ul>

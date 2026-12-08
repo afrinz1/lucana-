@@ -122,7 +122,7 @@ export const ShopPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Breadcrumb & Search Banner */}
-        <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
             <Breadcrumbs
               items={[
@@ -131,11 +131,11 @@ export const ShopPage: React.FC = () => {
               ]}
               className="mb-3"
             />
-            <h1 className="font-sans font-extrabold text-2xl sm:text-3xl text-gray-950 mt-2">
+            <h1 className="font-sans font-bold text-2xl sm:text-3xl text-gray-900 mt-2">
               Explore Lucana Tackle
             </h1>
             <p className="text-xs sm:text-sm text-gray-400 mt-1">
-              Showing {filteredProducts.length} of {products.length} elite tackle products
+              Showing {filteredProducts.length} of {shopProducts.length} tackle products
             </p>
           </div>
 
@@ -168,7 +168,7 @@ export const ShopPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* A. Sidebar Filters (Hidden on Mobile) */}
-          <aside className="hidden lg:block lg:col-span-3 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-8">
+          <aside className="hidden lg:block lg:col-span-3 bg-white p-6 rounded-2xl shadow-sm space-y-8">
             <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <h3 className="font-sans font-bold text-gray-900 text-sm tracking-wider uppercase flex items-center space-x-2">
                 <SlidersHorizontal className="w-4 h-4 text-[#C62828]" />
@@ -195,7 +195,7 @@ export const ShopPage: React.FC = () => {
                   }`}
                 >
                   <span>All Categories</span>
-                  <span className="font-mono text-[10px] text-gray-400">{shopProducts.length}</span>
+                  <span className="text-[10px] text-gray-400">{shopProducts.length}</span>
                 </Link>
                 {categories.map(cat => {
                   if (isCategoryComingSoon(cat.id)) {
@@ -223,7 +223,7 @@ export const ShopPage: React.FC = () => {
                       }`}
                     >
                       <span>{cat.name}</span>
-                      <span className={`font-mono text-[10px] ${active ? 'text-gray-300' : 'text-gray-400'}`}>
+                      <span className={`text-[10px] ${active ? 'text-gray-300' : 'text-gray-400'}`}>
                         {count}
                       </span>
                     </Link>
@@ -289,7 +289,7 @@ export const ShopPage: React.FC = () => {
           <main className="col-span-1 lg:col-span-9 space-y-6">
             
             {/* Control Strip */}
-            <div className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-white rounded-xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
               
               {/* Mobile Filter Toggle */}
               <button
@@ -438,11 +438,11 @@ export const ShopPage: React.FC = () => {
 
             {/* Empty State / Products Display */}
             {filteredProducts.length === 0 ? (
-              <div id="shop-empty-state" className="bg-white rounded-2xl border border-gray-100 p-12 text-center shadow-sm">
+              <div id="shop-empty-state" className="bg-white rounded-2xl p-12 text-center shadow-sm">
                 <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 mx-auto mb-4">
                   <SlidersHorizontal className="w-6 h-6" />
                 </div>
-                <h3 className="font-bold text-gray-900 text-lg">No Tackle Matches Filters</h3>
+                <h3 className="font-semibold text-gray-900 text-lg">No products match your filters</h3>
                 <p className="text-sm text-gray-400 mt-1 max-w-md mx-auto leading-relaxed">
                   We couldn't find any fishing products matching your specific query. Try adjusting your price ranges or choosing "All Categories".
                 </p>
@@ -470,7 +470,7 @@ export const ShopPage: React.FC = () => {
 
             {/* Pagination controls */}
             {totalPages > 1 && (
-              <div id="pagination-controls" className="bg-white rounded-xl border border-gray-100 p-4 shadow-sm flex items-center justify-between">
+              <div id="pagination-controls" className="bg-white rounded-xl p-4 shadow-sm flex items-center justify-between">
                 <button
                   id="prev-page-btn"
                   disabled={currentPage === 1}

@@ -68,7 +68,7 @@ export const CartDrawer: React.FC = () => {
         <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <ShoppingBag className="w-5 h-5 text-gray-900" />
-            <h3 className="font-sans font-bold text-lg text-gray-900">Your Fishing Bag</h3>
+            <h3 className="font-sans font-bold text-lg text-gray-900">Your Cart</h3>
             <span className="bg-[#C62828] text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
               {cartCount}
             </span>
@@ -90,7 +90,7 @@ export const CartDrawer: React.FC = () => {
               <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center text-gray-400 mb-4">
                 <ShoppingBag className="w-7 h-7" />
               </div>
-              <p className="font-bold text-gray-900 text-base">Your tackle bag is empty</p>
+              <p className="font-semibold text-gray-900 text-base">Your cart is empty</p>
               <p className="text-sm text-gray-400 mt-1 max-w-[260px] mx-auto">
                 Explore our collections of reels, rods, and lures to gear up for your next trip.
               </p>
@@ -100,9 +100,9 @@ export const CartDrawer: React.FC = () => {
                   setCartOpen(false);
                   navigate('/shop');
                 }}
-                className="mt-6 px-6 py-2.5 bg-gray-900 hover:bg-[#C62828] text-white text-xs font-bold rounded-lg transition-colors duration-200"
+                className="mt-6 px-6 py-2.5 bg-ink hover:bg-brand text-white text-xs font-bold rounded-lg transition-colors duration-200"
               >
-                BROWSE ALL SHOP
+                BROWSE SHOP
               </button>
             </div>
           ) : (
@@ -223,7 +223,7 @@ export const CartDrawer: React.FC = () => {
                   setCartOpen(false);
                   navigate('/checkout');
                 }}
-                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-md transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer"
+                className="w-full py-3.5 bg-ink hover:bg-brand text-white text-xs font-bold rounded-lg shadow-md transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer"
               >
                 <WhatsAppIcon className="w-4 h-4 fill-current text-white" />
                 <span>ORDER VIA WHATSAPP</span>

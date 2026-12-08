@@ -16,6 +16,8 @@ interface ShopContextProps {
   setSearchQuery: (query: string) => void;
   checkoutSuccess: boolean;
   setCheckoutSuccess: (success: boolean) => void;
+  toast: { message: string } | null;
+  showToast: (message: string) => void;
 }
 
 const ShopContext = createContext<ShopContextProps | undefined>(undefined);
@@ -33,11 +35,25 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isCartOpen, setCartOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [checkoutSuccess, setCheckoutSuccess] = useState(false);
+  const [toast, setToast] = useState<{ message: string } | null>(null);
+  const toastTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Sync cart to local storage
   useEffect(() => {
     localStorage.setItem('lucana_cart', JSON.stringify(cart));
   }, [cart]);
+
+  const showToast = (message: string) => {
+    setToast({ message });
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), 2600);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const addToCart = (product: Product, quantity = 1, selectedSpecs?: Record<string, string>, selectedColor?: string) => {
     const color = selectedColor ?? product.color_variants?.[0]?.name;
@@ -52,7 +68,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return [...prev, { product, quantity, selectedSpecs, selectedColor: color }];
     });
-    setCartOpen(true); // Automatically open the cart drawer when adding an item
+    showToast(`${product.name} added to cart`);
   };
 
   const removeFromCart = (productId: number, selectedColor?: string) => {
@@ -97,6 +113,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setSearchQuery,
         checkoutSuccess,
         setCheckoutSuccess,
+        toast,
+        showToast,
       }}
     >
       {children}
