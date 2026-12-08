@@ -44,6 +44,8 @@ export interface Category {
   description: string;
   image: string;
   subcategories: string[];
+  /** When true, the section has no live inventory yet and renders as "coming soon". */
+  comingSoon?: boolean;
 }
 
 export interface Brand {

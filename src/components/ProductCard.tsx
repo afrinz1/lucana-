@@ -15,6 +15,7 @@ import {
   imageAt,
   imageSrcSet,
   isOutOfStock,
+  isProductComingSoon,
 } from '../utils/productUtils';
 
 interface ProductCardProps {
@@ -24,6 +25,12 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'grid' }) => {
   const { addToCart } = useShop();
+
+  // Sections without live inventory yet render as a plain skeleton instead of
+  // placeholder stock imagery and dummy content.
+  if (isProductComingSoon(product)) {
+    return <ProductCardSkeleton viewMode={viewMode} />;
+  }
 
   const basePrice = getBasePrice(product);
   const activePrice = getActivePrice(product);
@@ -248,6 +255,60 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, viewMode = 'g
           >
             <ShoppingCart className="w-3.5 h-3.5" />
           </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/** Neutral placeholder shown for products in sections that aren't stocked yet. */
+const ProductCardSkeleton: React.FC<{ viewMode: 'grid' | 'list' }> = ({ viewMode }) => {
+  const comingSoonLabel = (
+    <div className="relative z-10 text-center px-4">
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-gray-400">Coming soon</p>
+      <p className="text-[10px] font-medium text-gray-300 mt-1">Soon to be added</p>
+    </div>
+  );
+
+  if (viewMode === 'list') {
+    return (
+      <div className="flex flex-col sm:flex-row bg-white rounded-none border border-gray-100 overflow-hidden">
+        <div className="relative w-full sm:w-64 h-48 bg-gray-50 flex-shrink-0 flex items-center justify-center">
+          <span className="absolute inset-0 bg-gray-100 animate-pulse" />
+          {comingSoonLabel}
+        </div>
+        <div className="p-6 flex-1 flex flex-col justify-between">
+          <div className="space-y-3">
+            <div className="h-2.5 w-24 bg-gray-100 animate-pulse" />
+            <div className="h-5 w-2/3 bg-gray-100 animate-pulse" />
+            <div className="h-2.5 w-1/3 bg-gray-100 animate-pulse" />
+            <div className="h-2.5 w-full bg-gray-100 animate-pulse" />
+            <div className="h-2.5 w-5/6 bg-gray-100 animate-pulse" />
+          </div>
+          <div className="mt-6 pt-4 border-t border-gray-50 flex items-center justify-between">
+            <div className="h-5 w-20 bg-gray-100 animate-pulse" />
+            <div className="h-8 w-24 bg-gray-100 animate-pulse" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col h-full bg-white rounded-none border border-gray-100 overflow-hidden">
+      <div className="relative aspect-square w-full bg-gray-50 flex items-center justify-center">
+        <span className="absolute inset-0 bg-gray-100 animate-pulse" />
+        {comingSoonLabel}
+      </div>
+      <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
+        <div className="space-y-2">
+          <div className="h-2.5 w-1/3 bg-gray-100 animate-pulse" />
+          <div className="h-3.5 w-3/4 bg-gray-100 animate-pulse" />
+          <div className="h-2.5 w-1/2 bg-gray-100 animate-pulse" />
+        </div>
+        <div className="mt-4 pt-3 border-t border-gray-50 flex items-center justify-between">
+          <div className="h-3.5 w-16 bg-gray-100 animate-pulse" />
+          <div className="h-7 w-7 bg-gray-100 animate-pulse" />
         </div>
       </div>
     </div>

@@ -20,7 +20,20 @@ const LAST_MOD = new Date().toISOString().slice(0, 10);
 // Product category files (each is a JSON array of products)
 const CATEGORY_FILES = ['reels', 'rods', 'lines', 'hooks', 'lures', 'bags'];
 
+// Categories that are still being stocked render as "coming soon" — keep their
+// product pages out of the sitemap so search engines don't index empty pages.
+let comingSoonCategories = new Set();
+try {
+  const categories = JSON.parse(readFileSync(path.join(dataDir, 'categories.json'), 'utf8'));
+  comingSoonCategories = new Set(
+    categories.filter(c => c && c.comingSoon).map(c => String(c.id).toLowerCase())
+  );
+} catch {
+  console.warn('[sitemap] Could not read categories.json, no coming-soon exclusions.');
+}
+
 const products = CATEGORY_FILES.flatMap(file => {
+  if (comingSoonCategories.has(file.toLowerCase())) return [];
   try {
     return JSON.parse(readFileSync(path.join(dataDir, `${file}.json`), 'utf8'));
   } catch {

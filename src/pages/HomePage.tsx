@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { getFeaturedProducts, getCategoryCoverImage, categories, imageAt, imageSrcSet } from '../utils/productUtils';
+import { getFeaturedProducts, getCategoryCoverImage, categories, imageAt, imageSrcSet, isCategoryComingSoon } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
 import { SEO } from '../components/SEO';
 import heroVideo from "../assets/hero/hero.webm";
@@ -170,7 +170,26 @@ export const HomePage: React.FC = () => {
           }}
           className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6"
         >
-          {categories.map(cat => (
+          {categories.map(cat =>
+            isCategoryComingSoon(cat.id) ? (
+              // Sections without live inventory render as a plain skeleton block.
+              <motion.div
+                key={cat.id}
+                id={`cat-card-${cat.id}`}
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 15 } },
+                }}
+                className="relative h-64 sm:h-85 rounded-2xl overflow-hidden bg-gray-50 border border-gray-200/60 shadow-sm"
+                aria-label={`${cat.name} coming soon`}
+              >
+                <div className="absolute inset-0 animate-pulse bg-gradient-to-t from-gray-200/70 via-gray-100 to-gray-50" />
+                <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-gray-400">Coming soon</p>
+                  <p className="text-[10px] font-medium text-gray-300 mt-1">Soon to be added</p>
+                </div>
+              </motion.div>
+            ) : (
             <Link
               key={cat.id}
               to={`/category/${cat.id}`}
@@ -224,7 +243,8 @@ export const HomePage: React.FC = () => {
               </div>
             </motion.div>
             </Link>
-          ))}
+            )
+          )}
         </motion.div>
       </section>
 

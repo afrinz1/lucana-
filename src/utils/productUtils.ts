@@ -237,6 +237,21 @@ export function getCategoryCoverImage(category: Category): string {
   return firstProduct ? getMainImage(firstProduct) : category.image;
 }
 
+/**
+ * True when a category has no live inventory yet and should render as a
+ * "coming soon" placeholder (marked via `comingSoon` in categories.json).
+ */
+export function isCategoryComingSoon(categoryId: string): boolean {
+  if (!categoryId) return false;
+  const category = categories.find(c => c.id.toLowerCase() === categoryId.toLowerCase());
+  return !!category?.comingSoon;
+}
+
+/** True when a product belongs to a "coming soon" (not-yet-stocked) category. */
+export function isProductComingSoon(product: Pick<Product, 'category'>): boolean {
+  return isCategoryComingSoon(product.category);
+}
+
 function resolveFeaturedReference(reference: FeaturedReference, fallbackLimit = 4): Product[] {
   if (typeof reference === 'string') {
     const product = getProductBySlug(reference);

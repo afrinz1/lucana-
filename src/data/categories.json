@@ -21,7 +21,8 @@
     "slug": "lines",
     "description": "Ultra-strong braided lines, invisible fluorocarbons, and versatile monofilaments engineered for maximum knot strength and zero stretch.",
     "image": "https://images.unsplash.com/photo-1499244015905-ae7485a80702?auto=format&fit=crop&q=80&w=800",
-    "subcategories": ["Braided Lines", "Fluorocarbon Lines", "Monofilament Lines"]
+    "subcategories": ["Braided Lines", "Fluorocarbon Lines", "Monofilament Lines"],
+    "comingSoon": true
   },
   {
     "id": "hooks",
@@ -29,7 +30,8 @@
     "slug": "hooks",
     "description": "Ultra-sharp, chemically sharpened premium carbon-steel hooks for secure sets and structural integrity under massive loads.",
     "image": "https://images.unsplash.com/photo-1529230117010-b6c036132f88?auto=format&fit=crop&q=80&w=800",
-    "subcategories": ["Treble Hooks", "Circle Hooks", "J-Hooks", "Worm Hooks"]
+    "subcategories": ["Treble Hooks", "Circle Hooks", "J-Hooks", "Worm Hooks"],
+    "comingSoon": true
   },
   {
     "id": "lures",
@@ -37,7 +39,8 @@
     "slug": "lures",
     "description": "Aesthetic, hydrodynamic hardbaits, lifelike softbaits, topwater poppers, and deep-diving minnows designed to trigger aggressive strikes.",
     "image": "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&q=80&w=800",
-    "subcategories": ["Hardbaits", "Softbaits", "Topwater Lures", "Spinnerbaits"]
+    "subcategories": ["Hardbaits", "Softbaits", "Topwater Lures", "Spinnerbaits"],
+    "comingSoon": true
   },
   {
     "id": "bags",
@@ -45,6 +48,7 @@
     "slug": "bags",
     "description": "Heavy-duty, waterproof tactical backpacks, utility sling bags, and modular storage cases to organize your entire collection of tackle.",
     "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=800",
-    "subcategories": ["Tackle Backpacks", "Sling Bags", "Utility Boxes", "Gear Duffels"]
+    "subcategories": ["Tackle Backpacks", "Sling Bags", "Utility Boxes", "Gear Duffels"],
+    "comingSoon": true
   }
 ]
