@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { SlidersHorizontal, Anchor, ArrowRight } from 'lucide-react';
 import { filterProducts, getProductsByCategory, categories, isCategoryComingSoon, imageAt, imageSrcSet } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
 import { SITE_URL } from '../utils/siteConfig';
 
@@ -80,9 +79,9 @@ export const CategoryPage: React.FC = () => {
       />
       
       {/* 1. Immersive Category Header Banner */}
-      <section id="category-header-banner" className="relative h-80 md:h-96 bg-gray-950 overflow-hidden flex items-center">
+      <section id="category-header-banner" className="relative h-72 sm:h-80 md:h-96 bg-gray-950 overflow-hidden">
         {/* Banner Cover Image */}
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-950/80 via-gray-950/40 to-transparent z-10" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-gray-950 via-gray-950/65 to-gray-950/25" />
         <img
           src={imageAt(categoryMeta.image, 1200)}
           srcSet={imageSrcSet(categoryMeta.image, [600, 1200])}
@@ -98,25 +97,18 @@ export const CategoryPage: React.FC = () => {
         />
 
         {/* Header content container */}
-        <div className="absolute inset-0 z-20 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div className="max-w-xl md:max-w-2xl space-y-4">
-              
-              {/* Breadcrumb row */}
-              <Breadcrumbs
-                light
-                items={[
-                  { name: 'Home', to: '/' },
-                  { name: 'Shop', to: '/shop' },
-                  { name: categoryMeta.name },
-                ]}
-              />
+        <div className="absolute inset-0 z-20 flex items-end">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-7 sm:pb-9">
+            <div className="max-w-xl md:max-w-2xl space-y-3 sm:space-y-4">
 
               <h1 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight uppercase">
                 {categoryMeta.name}
               </h1>
-              
-              <p className="text-xs sm:text-sm md:text-base text-gray-300 font-medium leading-relaxed">
+
+              {/* Hairline accent rule */}
+              <div className="h-px w-16 bg-gradient-to-r from-[#C62828] to-transparent" />
+
+              <p className="text-xs sm:text-sm md:text-base text-gray-300 font-medium leading-relaxed line-clamp-2 sm:line-clamp-none">
                 {categoryMeta.description}
               </p>
 
@@ -153,7 +145,7 @@ export const CategoryPage: React.FC = () => {
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                 selectedSubCategory === 'all'
                   ? 'bg-gray-900 text-white shadow-sm'
-                  : 'bg-gray-50 border border-gray-150 text-gray-700 hover:bg-gray-100'
+                  : 'bg-gray-50 border border-gray-200 text-gray-700 hover:bg-gray-100'
               }`}
             >
               All Series ({categoryProducts.length})
@@ -169,7 +161,7 @@ export const CategoryPage: React.FC = () => {
                   className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                     (selectedSubCategory || '').toLowerCase() === sub.toLowerCase()
                       ? 'bg-gray-900 text-white shadow-sm'
-                      : 'bg-gray-50 border border-gray-150 text-gray-700 hover:bg-gray-100'
+                      : 'bg-gray-50 border border-gray-200 text-gray-700 hover:bg-gray-100'
                   }`}
                 >
                   {sub} ({count})

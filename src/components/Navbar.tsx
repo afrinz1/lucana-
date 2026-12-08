@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { ShoppingBag, Search, Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useShop } from '../context/ShopContext';
-import { categories } from '../utils/productUtils';
+import { categories, isCategoryComingSoon } from '../utils/productUtils';
 import logo from '../assets/images/logo.png';
 
 export const Navbar: React.FC = () => {
@@ -74,7 +74,7 @@ export const Navbar: React.FC = () => {
     <>
       <header
         id="main-nav-header"
-        className={`fixed top-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-6xl -translate-x-1/2 rounded-2xl md:rounded-full backdrop-blur-xl transition-all duration-300 ${
+        className={`fixed top-3 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-6xl -translate-x-1/2 rounded-3xl md:rounded-full backdrop-blur-xl transition-all duration-300 ${
           isOverHomeHero && !isScrolled
             ? 'bg-transparent py-5 border border-transparent shadow-none'
             : isScrolled
@@ -94,7 +94,7 @@ export const Navbar: React.FC = () => {
                 setIsMenuOpen(!isMenuOpen);
                 setIsSearchOpen(false);
               }}
-              className={`md:hidden p-2 rounded-full transition-all duration-200 cursor-pointer ${
+              className={`md:hidden shrink-0 p-2 rounded-full transition-all duration-200 cursor-pointer ${
                 isOverHomeHero ? 'text-white hover:bg-white/15' : 'text-gray-800 hover:bg-gray-50'
               }`}
               aria-label="Toggle menu"
@@ -311,14 +311,14 @@ export const Navbar: React.FC = () => {
                 setIsSearchOpen(!isSearchOpen);
                 setIsMenuOpen(false);
               }}
-              className={`md:hidden p-2 rounded-full transition-colors cursor-pointer ${
+              className={`md:hidden shrink-0 p-2 rounded-full transition-colors cursor-pointer ${
                 isOverHomeHero
                   ? 'text-white hover:text-white hover:bg-white/15'
                   : 'text-gray-600 hover:text-gray-950 hover:bg-gray-50'
               }`}
               aria-label="Toggle Mobile Search"
             >
-              <Search className="w-4.5 h-4.5" />
+              <Search className="w-5 h-5" />
             </button>
 
             {/* Shopping Cart Button */}
@@ -327,7 +327,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setCartOpen(true)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className={`relative p-2 rounded-full transition-all duration-200 cursor-pointer animate-none ${
+              className={`relative shrink-0 p-2 rounded-full transition-all duration-200 cursor-pointer animate-none ${
                 isOverHomeHero
                   ? 'text-white hover:text-white hover:bg-white/15'
                   : 'text-gray-900 hover:bg-gray-50'
@@ -361,7 +361,7 @@ export const Navbar: React.FC = () => {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="overflow-hidden sm:hidden"
+              className="overflow-hidden md:hidden"
             >
               <div className="py-3 border-t border-gray-100 mt-3">
                 <form onSubmit={handleSearchSubmit} className="relative">
@@ -439,36 +439,26 @@ export const Navbar: React.FC = () => {
                   <div>
                     <p className="text-[10px] font-black text-gray-400 tracking-widest uppercase mb-3">NAVIGATION</p>
                     <div className="grid grid-cols-1 gap-2">
-                      <Link
-                        to="/"
-                        onClick={() => setIsMenuOpen(false)}
-                        className={`flex items-center justify-between p-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                          location.pathname === '/' ? 'bg-[#C62828] text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-800'
-                        }`}
-                      >
-                        <span>Home</span>
-                        <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-                      </Link>
-                      <Link
-                        to="/shop"
-                        onClick={() => setIsMenuOpen(false)}
-                        className={`flex items-center justify-between p-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                          location.pathname === '/shop' ? 'bg-[#C62828] text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-800'
-                        }`}
-                      >
-                        <span>Shop All</span>
-                        <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-                      </Link>
-                      <Link
-                        to="/about"
-                        onClick={() => setIsMenuOpen(false)}
-                        className={`flex items-center justify-between p-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
-                          location.pathname === '/about' ? 'bg-[#C62828] text-white' : 'bg-gray-50 hover:bg-gray-100 text-gray-800'
-                        }`}
-                      >
-                        <span>About</span>
-                        <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-                      </Link>
+                      {[
+                        { to: '/', label: 'Home' },
+                        { to: '/shop', label: 'Shop All' },
+                        { to: '/about', label: 'About' },
+                      ].map(item => {
+                        const isActive = location.pathname === item.to;
+                        return (
+                          <Link
+                            key={item.to}
+                            to={item.to}
+                            onClick={() => setIsMenuOpen(false)}
+                            className={`flex items-center justify-between p-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+                              isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-50'
+                            }`}
+                          >
+                            <span>{item.label}</span>
+                            <ArrowRight className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-gray-400'}`} />
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
 
@@ -476,19 +466,30 @@ export const Navbar: React.FC = () => {
                     <p className="text-[10px] font-black text-gray-400 tracking-widest uppercase mb-3">CATEGORIES</p>
                     <div className="space-y-1.5">
                       {categories.map(cat => {
+                        if (isCategoryComingSoon(cat.id)) {
+                          return (
+                            <div
+                              key={cat.id}
+                              aria-disabled="true"
+                              title="Coming soon"
+                              className="flex items-center justify-between p-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-gray-300 cursor-not-allowed select-none"
+                            >
+                              <span>{cat.name}</span>
+                              <span className="font-mono text-[9px] uppercase tracking-wider text-gray-300">Soon</span>
+                            </div>
+                          );
+                        }
                         const isActive = location.pathname === `/category/${cat.id}`;
                         return (
                           <Link
                             key={cat.id}
                             to={`/category/${cat.id}`}
                             onClick={() => setIsMenuOpen(false)}
-                            className={`flex items-center justify-between p-3.5 rounded-xl transition-all duration-150 ${
-                              isActive
-                                ? 'bg-gray-900 text-white font-extrabold'
-                                : 'hover:bg-gray-50 text-gray-700 font-semibold'
+                            className={`flex items-center justify-between p-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
+                              isActive ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-50'
                             }`}
                           >
-                            <span className="text-xs uppercase tracking-wider">{cat.name}</span>
+                            <span>{cat.name}</span>
                             <ArrowRight className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-gray-400'}`} />
                           </Link>
                         );

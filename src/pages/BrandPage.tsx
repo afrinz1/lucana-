@@ -3,7 +3,6 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck } from 'lucide-react';
 import { getBrandBySlug, getProductsByBrand } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
 
 export const BrandPage: React.FC = () => {
@@ -38,16 +37,6 @@ export const BrandPage: React.FC = () => {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <Breadcrumbs
-          items={[
-            { name: 'Home', to: '/' },
-            { name: 'Shop', to: '/shop' },
-            { name: brand.name },
-          ]}
-          className="mb-6"
-        />
-
         {/* Brand Hero */}
         <section className="bg-gray-950 text-white rounded-3xl overflow-hidden relative">
           <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/85 to-gray-900/40 z-10" />

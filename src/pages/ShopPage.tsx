@@ -4,7 +4,6 @@ import { Search, Grid, List, SlidersHorizontal, RotateCcw, ChevronLeft, ChevronR
 import { useShop } from '../context/ShopContext';
 import { products, categories, filterProducts, sortProducts, getPriceBounds, isCategoryComingSoon, isProductComingSoon } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
 
 export const ShopPage: React.FC = () => {
@@ -121,16 +120,9 @@ export const ShopPage: React.FC = () => {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header Breadcrumb & Search Banner */}
+        {/* Header & Search Banner */}
         <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <Breadcrumbs
-              items={[
-                { name: 'Home', to: '/' },
-                { name: 'Shop Gear' },
-              ]}
-              className="mb-3"
-            />
             <h1 className="font-sans font-bold text-2xl sm:text-3xl text-gray-900 mt-2">
               Explore Lucana Tackle
             </h1>
@@ -377,7 +369,7 @@ export const ShopPage: React.FC = () => {
                         <button
                           onClick={() => { handleCategorySelect('all'); setShowMobileFilters(false); }}
                           className={`px-3 py-2 rounded-lg text-[10px] font-bold border text-center transition-all ${
-                            selectedCategory === 'all' ? 'bg-gray-900 text-white border-transparent' : 'border-gray-150 text-gray-700'
+                            selectedCategory === 'all' ? 'bg-gray-900 text-white border-transparent' : 'border-gray-200 text-gray-700'
                           }`}
                         >
                           All Tackle
@@ -397,7 +389,7 @@ export const ShopPage: React.FC = () => {
                             key={cat.id}
                             onClick={() => { handleCategorySelect(cat.id); setShowMobileFilters(false); }}
                             className={`px-3 py-2 rounded-lg text-[10px] font-bold border text-center transition-all ${
-                              selectedCategory === cat.id ? 'bg-gray-900 text-white border-transparent' : 'border-gray-150 text-gray-700'
+                              selectedCategory === cat.id ? 'bg-gray-900 text-white border-transparent' : 'border-gray-200 text-gray-700'
                             }`}
                           >
                             {cat.name.split(' ').pop()}

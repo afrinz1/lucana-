@@ -21,7 +21,6 @@ import {
   categories,
 } from '../utils/productUtils';
 import { ProductCard } from '../components/ProductCard';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
 import { SITE_URL } from '../utils/siteConfig';
 
@@ -153,17 +152,6 @@ export const ProductDetailPage: React.FC = () => {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Breadcrumb Navigation */}
-        <Breadcrumbs
-          className="py-4"
-          items={[
-            { name: 'Home', to: '/' },
-            { name: 'Shop', to: '/shop' },
-            { name: categoryName, to: `/category/${product.category}` },
-            { name: product.name },
-          ]}
-        />
-
         {/* Product Visual & Buy Panel Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mt-4 bg-white rounded-3xl p-6 sm:p-10 border border-gray-100 shadow-sm">
           

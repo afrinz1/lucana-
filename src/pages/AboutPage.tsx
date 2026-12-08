@@ -3,7 +3,6 @@ import { motion } from 'motion/react';
 import { Anchor, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 
 const FAQ_ITEMS = [
   {
@@ -47,15 +46,6 @@ export const AboutPage: React.FC = () => {
         keywords="about lucana, fishing brand, premium fishing tackle heritage, precision manufacturing"
         structuredData={[faqSchema]}
       />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2">
-        <Breadcrumbs
-          items={[
-            { name: 'Home', to: '/' },
-            { name: 'About Lucana' },
-          ]}
-        />
-      </div>
 
       {/* Embedded CSS for custom self-contained keyframe animations (Scrolling Marquee & Rotating Starburst) */}
       <style>{`

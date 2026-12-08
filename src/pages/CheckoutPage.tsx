@@ -4,7 +4,6 @@ import { ShoppingBag, CheckCircle2, ArrowLeft, Copy, Check, ShieldCheck } from '
 import { useShop } from '../context/ShopContext';
 import { OrderDetails } from '../types';
 import { SEO } from '../components/SEO';
-import { Breadcrumbs } from '../components/Breadcrumbs';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { formatPrice, getActivePrice, getMainImage, getShippingCost, imageAt } from '../utils/productUtils';
 import { generateOrderMessage, getWhatsAppUrl } from '../utils/whatsapp';
@@ -193,16 +192,6 @@ export const CheckoutPage: React.FC = () => {
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header Breadcrumbs */}
-        <Breadcrumbs
-          className="py-4"
-          items={[
-            { name: 'Home', to: '/' },
-            { name: 'Shop', to: '/shop' },
-            { name: 'WhatsApp Checkout' },
-          ]}
-        />
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-4 items-start">
           
           {/* A. Shipping Form Panel (Col-span 7) */}
